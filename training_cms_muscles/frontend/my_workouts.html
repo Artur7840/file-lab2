@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои тренировки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav><a href="index.html">Упражнения</a><a href="favorites.html">Избранное</a><a href="my_workouts.html">Тренировки</a><a href="create_workout.html">+ Новая</a><button id="logoutBtn">Выйти</button></nav>
+    </header>
+    <main>
+        <div id="workoutsList"></div>
+    </main>
+    <script src="app.js"></script>
+    <script>
+        async function loadWorkouts() {
+            const workouts = await fetchJson('/api/workouts');
+            const container = document.getElementById('workoutsList');
+            if (workouts.length === 0) { container.innerHTML = '<p>Нет тренировок. Создайте первую!</p>'; return; }
+            container.innerHTML = workouts.map(w => `
+                <div class="workout-item">
+                    <h3>${w.name}</h3>
+                    <p>${new Date(w.created_at).toLocaleDateString()}</p>
+                    <a href="perform_workout.html?id=${w.id}"><button>Выполнить</button></a>
+                </div>
+            `).join('');
+        }
+        loadWorkouts();
+    </script>
+</body>
+</html>
